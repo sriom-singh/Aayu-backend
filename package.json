@@ -4,10 +4,11 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node src/server.js",
-    "test:db": "node src/config/testDb.js",
-    "dev": "nodemon src/server.js"
+  "build": "prisma generate",
+  "dev": "wrangler dev",
+  "deploy": "wrangler deploy",
+  "start": "node src/server.js",
+  "test:db": "node src/config/testDb.js"
   },
   "keywords": [],
   "author": "",
@@ -30,6 +31,7 @@
   },
   "devDependencies": {
     "nodemon": "^3.1.14",
-    "prisma": "^7.10.1"
+    "prisma": "^7.10.1",
+    "wrangler": "^4.177.0"
   }
 }
