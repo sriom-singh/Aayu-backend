@@ -1,0 +1,219 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["partialIndexes"]
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model admins {
+  id                                    BigInt         @id @default(autoincrement())
+  username                              String         @unique @db.VarChar(100)
+  password_hash                         String
+  is_active                             Boolean        @default(true)
+  created_at                            DateTime       @default(now()) @db.Timestamptz(6)
+  token_version                         Int            @default(0)
+  order_groups                          order_groups[]
+  payments_payments_recorded_byToadmins payments[]     @relation("payments_recorded_byToadmins")
+  payments_payments_verified_byToadmins payments[]     @relation("payments_verified_byToadmins")
+}
+
+model idempotency_keys {
+  id         BigInt   @id @default(autoincrement())
+  client_ref String   @unique @db.VarChar(150)
+  response   Json?
+  created_at DateTime @default(now()) @db.Timestamptz(6)
+}
+
+model order_events {
+  id         BigInt   @id @default(autoincrement())
+  order_id   BigInt
+  status     String   @db.VarChar(40)
+  note       String?
+  changed_by String?  @db.VarChar(100)
+  created_at DateTime @default(now()) @db.Timestamptz(6)
+  orders     orders   @relation(fields: [order_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([order_id, created_at(sort: Desc)], map: "idx_order_events_order")
+}
+
+model order_groups {
+  id                BigInt     @id @default(autoincrement())
+  order_number      String?    @unique @db.VarChar(50)
+  client_ref        String?    @unique @db.VarChar(150)
+  customer_name     String     @db.VarChar(150)
+  phone             String     @db.VarChar(20)
+  address           String
+  city              String?    @db.VarChar(100)
+  state             String?    @db.VarChar(100)
+  pincode           String?    @db.VarChar(15)
+  total_amount      Decimal    @default(0) @db.Decimal(12, 2)
+  shipping_amount   Decimal    @default(0) @db.Decimal(12, 2)
+  shipping_confirmed Boolean  @default(false)
+  created_at        DateTime   @default(now()) @db.Timestamptz(6)
+  confirmed_at      DateTime?  @db.Timestamptz(6)
+  confirmed_by      BigInt?
+  admins            admins?    @relation(fields: [confirmed_by], references: [id], onUpdate: NoAction)
+  orders            orders[]
+  payments          payments[]
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model order_items {
+  id           BigInt    @id @default(autoincrement())
+  order_id     BigInt
+  product_id   BigInt?
+  sku          String    @db.VarChar(80)
+  product_name String    @db.VarChar(255)
+  quantity     Int
+  unit_price   Decimal   @db.Decimal(12, 2)
+  line_total   Decimal   @db.Decimal(12, 2)
+  orders       orders    @relation(fields: [order_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  products     products? @relation(fields: [product_id], references: [id], onUpdate: NoAction)
+
+  @@index([order_id], map: "idx_order_items_order")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model orders {
+  id                BigInt         @id @default(autoincrement())
+  order_number      String         @unique @db.VarChar(50)
+  group_id          BigInt?
+  vendor_id         BigInt
+  status            String         @default("Pending confirmation") @db.VarChar(40)
+  amount            Decimal        @db.Decimal(12, 2)
+  commission_amount Decimal        @default(0) @db.Decimal(12, 2)
+  vendor_share      Decimal        @default(0) @db.Decimal(12, 2)
+  tracking_number   String?        @db.VarChar(150)
+  courier           String?        @db.VarChar(150)
+  is_settled        Boolean        @default(false)
+  source            String?        @default("website") @db.VarChar(50)
+  website_ref       String?        @db.VarChar(150)
+  delivered_at      DateTime?      @db.Timestamptz(6)
+  created_at        DateTime       @default(now()) @db.Timestamptz(6)
+  updated_at        DateTime       @default(now()) @db.Timestamptz(6)
+  shipping_amount   Decimal        @default(0) @db.Decimal(12, 2)
+  order_events      order_events[]
+  order_items       order_items[]
+  order_groups      order_groups?  @relation(fields: [group_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  vendors           vendors        @relation(fields: [vendor_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([created_at(sort: Desc)], map: "idx_orders_created")
+  @@index([group_id], map: "idx_orders_group")
+  @@index([status], map: "idx_orders_status")
+  @@index([vendor_id], map: "idx_orders_vendor")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model payments {
+  id                                  BigInt       @id @default(autoincrement())
+  order_group_id                      BigInt
+  amount                              Decimal      @db.Decimal(12, 2)
+  currency                            String       @default("INR") @db.VarChar(3)
+  payment_method                      String?      @db.VarChar(50)
+  transaction_reference               String?      @unique(map: "idx_payments_transaction_reference", where: raw("((transaction_reference IS NOT NULL) AND (btrim((transaction_reference)::text) <> ''::text))")) @db.VarChar(150)
+  payment_status                      String       @default("pending") @db.VarChar(30)
+  proof_url                           String?
+  customer_note                       String?
+  admin_note                          String?
+  recorded_by                         BigInt?
+  verified_by                         BigInt?
+  received_at                         DateTime?    @db.Timestamptz(6)
+  verified_at                         DateTime?    @db.Timestamptz(6)
+  created_at                          DateTime     @default(now()) @db.Timestamptz(6)
+  updated_at                          DateTime     @default(now()) @db.Timestamptz(6)
+  order_groups                        order_groups @relation(fields: [order_group_id], references: [id], onUpdate: NoAction)
+  admins_payments_recorded_byToadmins admins?      @relation("payments_recorded_byToadmins", fields: [recorded_by], references: [id], onUpdate: NoAction)
+  admins_payments_verified_byToadmins admins?      @relation("payments_verified_byToadmins", fields: [verified_by], references: [id], onUpdate: NoAction)
+
+  @@index([created_at(sort: Desc)], map: "idx_payments_created")
+  @@index([order_group_id], map: "idx_payments_order_group")
+  @@index([payment_status], map: "idx_payments_status")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model products {
+  id                BigInt        @id @default(autoincrement())
+  sku               String        @unique @db.VarChar(80)
+  name              String        @db.VarChar(255)
+  vendor_id         BigInt
+  price             Decimal       @db.Decimal(12, 2)
+  in_stock          Boolean       @default(true)
+  is_hidden         Boolean       @default(false)
+  created_at        DateTime      @default(now()) @db.Timestamptz(6)
+  updated_at        DateTime      @default(now()) @db.Timestamptz(6)
+  brand             String?       @db.VarChar(150)
+  ean               String?       @db.VarChar(50)
+  article           String?       @db.VarChar(100)
+  size              String?       @db.VarChar(100)
+  mrp               Decimal?      @db.Decimal(12, 2)
+  tier              String?       @db.VarChar(50)
+  need              String?       @db.VarChar(100)
+  concerns          String[]      @default([])
+  ages              Int[]         @default([]) @db.SmallInt
+  skin              String[]      @default([])
+  area              String[]      @default([])
+  shape             String?       @db.VarChar(100)
+  tint              String?       @db.VarChar(100)
+  label             String?       @db.VarChar(255)
+  short_description String?
+  suits             String?
+  why               String?
+  key_points        Json          @default("[]")
+  ingredients       String?
+  how_to_use        String?
+  caution           String?
+  shelf_life        String?
+  tested            Boolean       @default(false)
+  media             Json          @default("{}")
+  category_id       BigInt?
+  quantity          Int?
+  order_items       order_items[]
+  categories        categories?   @relation(fields: [category_id], references: [id])
+  vendors           vendors       @relation(fields: [vendor_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([vendor_id], map: "idx_products_vendor")
+  @@index([is_hidden, in_stock], map: "idx_products_visibility")
+  @@index([vendor_id, is_hidden], map: "idx_products_brand_vendor")
+  @@index([need], map: "idx_products_need")
+  @@index([category_id], map: "idx_products_category")
+}
+
+model settings {
+  key   String  @id @db.VarChar(100)
+  value String?
+}
+
+/// This model contains an expression index which requires additional setup for migrations. Visit https://pris.ly/d/expression-indexes for more info.
+model vendors {
+  id                   BigInt     @id @default(autoincrement())
+  brand_name           String     @db.VarChar(150)
+  sku_prefix           String?    @unique @db.VarChar(30)
+  commission_percent   Decimal    @default(0) @db.Decimal(5, 2)
+  upi_id               String?    @db.VarChar(150)
+  bank_account_name    String?    @db.VarChar(150)
+  whatsapp             String?    @db.VarChar(20)
+  email                String?    @db.VarChar(255)
+  password_hash        String?
+  is_active            Boolean    @default(true)
+  created_at           DateTime   @default(now()) @db.Timestamptz(6)
+  username             String?    @db.VarChar(80)
+  must_change_password Boolean    @default(true)
+  token_version        Int        @default(0)
+  orders               orders[]
+  products             products[]
+}
+
+model categories {
+  id          BigInt     @id @default(autoincrement())
+  name        String     @db.VarChar(150)
+  slug        String     @unique @db.VarChar(100)
+  description String?
+  image       String?    @db.VarChar(500)
+  is_active   Boolean    @default(true)
+  sort_order  Int        @default(0)
+  created_at  DateTime   @default(now()) @db.Timestamptz(6)
+  updated_at  DateTime   @default(now()) @db.Timestamptz(6)
+  products    products[]
+}

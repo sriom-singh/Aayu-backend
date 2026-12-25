@@ -1,0 +1,144 @@
+{
+  "main": {
+    "url": "https://ik.imagekit.io/yzih7g9nw/aayuvaram/products/CHG-18621/gallery-01.webp",
+    "name": "gallery-01.webp",
+    "size": 36508,
+    "width": 2000,
+    "fileId": "6b20ed6eead997d09a46fd87",
+    "height": 2000,
+    "source": {
+      "path": "img/CHG-18621-1.webp",
+      "type": "local"
+    },
+    "filePath": "/aayuvaram/products/CHG-18621/gallery-01.webp"
+  },
+  "source": {
+    "catalogue": "AAYUVARAM-LIVE/website/catalog.js",
+    "drivePhotoUrl": "https://drive.google.com/thumbnail?id=1J047osL7UVRzQ0C9q3r68vplsMvh6XH1&sz=w1000"
+  },
+  "gallery": [
+    {
+      "url": "https://ik.imagekit.io/yzih7g9nw/aayuvaram/products/CHG-18621/gallery-01.webp",
+      "name": "gallery-01.webp",
+      "size": 36508,
+      "width": 2000,
+      "fileId": "6b20ed6eead997d09a46fd87",
+      "height": 2000,
+      "source": {
+        "path": "img/CHG-18621-1.webp",
+        "type": "local"
+      },
+      "filePath": "/aayuvaram/products/CHG-18621/gallery-01.webp"
+    },
+    {
+      "url": "https://ik.imagekit.io/yzih7g9nw/aayuvaram/products/CHG-18621/gallery-02.webp",
+      "name": "gallery-02.webp",
+      "size": 206474,
+      "width": 2000,
+      "fileId": "6b20ed6fead997d09a470bbf",
+      "height": 2000,
+      "source": {
+        "path": "img/CHG-18621-2.webp",
+        "type": "local"
+      },
+      "filePath": "/aayuvaram/products/CHG-18621/gallery-02.webp"
+    },
+    {
+      "url": "https://ik.imagekit.io/yzih7g9nw/aayuvaram/products/CHG-18621/gallery-03.webp",
+      "name": "gallery-03.webp",
+      "size": 132626,
+      "width": 2000,
+      "fileId": "6b20ed70ead997d09a471890",
+      "height": 2000,
+      "source": {
+        "path": "img/CHG-18621-3.webp",
+        "type": "local"
+      },
+      "filePath": "/aayuvaram/products/CHG-18621/gallery-03.webp"
+    },
+    {
+      "url": "https://ik.imagekit.io/yzih7g9nw/aayuvaram/products/CHG-18621/gallery-04.webp",
+      "name": "gallery-04.webp",
+      "size": 257974,
+      "width": 2000,
+      "fileId": "6b20ed72ead997d09a4724da",
+      "height": 2000,
+      "source": {
+        "path": "img/CHG-18621-4.webp",
+        "type": "local"
+      },
+      "filePath": "/aayuvaram/products/CHG-18621/gallery-04.webp"
+    },
+    {
+      "url": "https://ik.imagekit.io/yzih7g9nw/aayuvaram/products/CHG-18621/gallery-05.webp",
+      "name": "gallery-05.webp",
+      "size": 230988,
+      "width": 2000,
+      "fileId": "6b20ed73ead997d09a473730",
+      "height": 2000,
+      "source": {
+        "path": "img/CHG-18621-5.webp",
+        "type": "local"
+      },
+      "filePath": "/aayuvaram/products/CHG-18621/gallery-05.webp"
+    },
+    {
+      "url": "https://ik.imagekit.io/yzih7g9nw/aayuvaram/products/CHG-18621/gallery-06.webp",
+      "name": "gallery-06.webp",
+      "size": 229586,
+      "width": 2000,
+      "fileId": "6b20ed74ead997d09a473d90",
+      "height": 2000,
+      "source": {
+        "path": "img/CHG-18621-6.webp",
+        "type": "local"
+      },
+      "filePath": "/aayuvaram/products/CHG-18621/gallery-06.webp"
+    }
+  ],
+  "labelImages": [
+    {
+      "url": "https://ik.imagekit.io/yzih7g9nw/aayuvaram/products/CHG-18621/label-panel-01.webp",
+      "name": "label-panel-01.webp",
+      "size": 159684,
+      "width": 1032,
+      "fileId": "6b20ed75ead997d09a474189",
+      "height": 2410,
+      "source": {
+        "path": "img/CHG-18621-lp1.webp",
+        "type": "local"
+      },
+      "caption": "Ingredients & how to use",
+      "filePath": "/aayuvaram/products/CHG-18621/label-panel-01.webp"
+    },
+    {
+      "url": "https://ik.imagekit.io/yzih7g9nw/aayuvaram/products/CHG-18621/label-panel-02.webp",
+      "name": "label-panel-02.webp",
+      "size": 125094,
+      "width": 1218,
+      "fileId": "6b20ed77ead997d09a4747fc",
+      "height": 2410,
+      "source": {
+        "path": "img/CHG-18621-lp2.webp",
+        "type": "local"
+      },
+      "caption": "Manufacturer, licence & batch details",
+      "filePath": "/aayuvaram/products/CHG-18621/label-panel-02.webp"
+    }
+  ],
+  "testingImages": [
+    {
+      "url": "https://ik.imagekit.io/yzih7g9nw/aayuvaram/products/CHG-18621/testing-certificate.webp",
+      "name": "testing-certificate.webp",
+      "size": 97336,
+      "width": 1775,
+      "fileId": "6b20ed78ead997d09a474cc2",
+      "height": 1301,
+      "source": {
+        "path": "docs/CHG-18621-test.webp",
+        "type": "local"
+      },
+      "filePath": "/aayuvaram/products/CHG-18621/testing-certificate.webp"
+    }
+  ]
+}
