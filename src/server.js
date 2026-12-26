@@ -21,7 +21,7 @@ const app = express();
 
 app.use(helmet());
 const corsOptions = {
-  origin: "*",
+  origin: "https://aayu-frontend-ten.vercel.app",
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   preflightContinue:false,
   allowedHeaders: ["Content-Type", "Authorization"],
